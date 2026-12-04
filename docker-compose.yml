@@ -1,0 +1,40 @@
+services:
+  api:
+    build: .
+    image: parts-predictor:latest
+    container_name: parts-predictor-api
+    ports:
+      - "${API_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
+
+  ui:
+    image: parts-predictor:latest
+    container_name: parts-predictor-ui
+    command: ["streamlit", "run", "streamlit_app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    ports:
+      - "${UI_PORT:-8501}:8501"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  # Optional public URL. Start with:  docker compose --profile ngrok up -d
+  # Needs NGROK_AUTHTOKEN in a .env file (see .env.example).
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: parts-predictor-ngrok
+    profiles: ["ngrok"]
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN:-}
+    # ui:8501 shares the Streamlit app; set NGROK_TARGET=api:8000 to share the API instead.
+    command: ["http", "${NGROK_TARGET:-ui:8501}"]
+    ports:
+      - "4040:4040"
+    depends_on:
+      - ui
+    restart: unless-stopped

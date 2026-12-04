@@ -1,0 +1,13 @@
+# Python 3.12 or newer. Versions are pinned because models/model.joblib
+# was created with exactly these versions (scikit-learn in particular).
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+matplotlib==3.11.2
+seaborn==0.13.2
+fastapi==0.165.0
+pydantic==2.14.4
+uvicorn==0.55.0
+streamlit==1.68.0

@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+.env
+_original_backup/
+docs/
+reports/
+scripts/
+*.bat
+*.sh
+README.md
+Dockerfile
+docker-compose.yml
+.dockerignore
